@@ -2,9 +2,7 @@
 
 Production-oriented vehicle dealership platform with a Next.js storefront and a Django REST API.
 
-## Architecture decision
-
-Keep the current stack:
+## Full Stack
 
 - **Frontend:** Next.js, React, TypeScript
 - **Backend:** Django, Django REST Framework
