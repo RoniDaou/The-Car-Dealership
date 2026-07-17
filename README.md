@@ -1,196 +1,300 @@
 # Daou Motors
 
-Production-oriented vehicle dealership platform with a Next.js storefront and a Django REST API.
+A modern full-stack vehicle dealership platform built with **Next.js** and **Django REST Framework**. The platform allows customers to browse available vehicles and seamlessly request a **test drive**, **rental**, **purchase**, or **trade-in** through a secure authentication system. It is designed with scalability, security, and production deployment in mind.
 
-## Full Stack
+## Features
 
-- **Frontend:** Next.js, React, TypeScript
-- **Backend:** Django, Django REST Framework
-- **Database:** PostgreSQL
-- **Cache and throttling:** Redis
-- **Deployment:** Docker containers behind HTTPS
+- Modern responsive vehicle showroom
+- Search, filter, and browse available inventory
+- Individual vehicle detail pages
+- Vehicle image galleries
+- Four customer actions:
+  - Test Drive
+  - Rent
+  - Buy
+  - Trade-In
+- Secure JWT authentication
+- Customer registration and login
+- User profile management
+- Protected customer dashboard
+- Django administration panel
+- REST API with OpenAPI/Swagger documentation
+- PostgreSQL database
+- Redis caching and request throttling
+- Docker support for local development and production
+- Production-ready architecture with HTTPS support
 
-## Project structure
+---
+
+# Tech Stack
+
+| Layer | Technology |
+|--------|------------|
+| Frontend | Next.js, React, TypeScript |
+| Backend | Django, Django REST Framework |
+| Database | PostgreSQL |
+| Cache | Redis |
+| Authentication | JWT |
+| Deployment | Docker, HTTPS |
+
+---
+
+# Project Structure
 
 ```text
 Daou-Motors/
 ├── backend/
-│   ├── config/                    # Django project settings and root URLs
+│   ├── config/
 │   ├── dealership/
-│   │   ├── api/                   # REST API, authentication, permissions, schemas
-│   │   ├── migrations/            # Database migration history
-│   │   ├── tests/                 # Tests grouped by application area
-│   │   ├── admin.py               # Staff admin configuration
-│   │   └── models.py              # Database models
+│   │   ├── api/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── admin.py
+│   │   └── models.py
 │   ├── .env.example
 │   ├── manage.py
 │   └── requirements*.txt
+│
 ├── frontend/
-│   ├── app/                       # Next.js routes and route-specific components
-│   ├── components/                # Shared UI components
-│   ├── lib/                       # API, authentication, storage, and types
-│   ├── public/                    # Static public assets
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   ├── public/
 │   ├── .env.example
 │   └── package.json
-├── docker/                        # Dockerfiles and backend entrypoint
-├── scripts/                       # Cross-platform setup, checks, start, and cleanup
-├── .github/workflows/ci.yml       # Continuous integration
-├── .env.example                   # Docker Compose environment example
+│
+├── docker/
+├── scripts/
+├── .github/workflows/
 ├── compose.yaml
 ├── package.json
 └── README.md
 ```
 
-No dependencies, virtual environments, local databases, build folders, secret files, or editor-specific files are included in the clean archive.
+The repository excludes dependencies, virtual environments, local databases, caches, build artifacts, editor files, and secret configuration files.
 
-## Recommended setup: PostgreSQL and Redis with Docker
+---
 
-### 1. Install prerequisites
+# Quick Start (Docker)
 
-Install:
+## 1. Install
 
 - Docker Desktop
-- Git, if the project will be version controlled
+- Git (optional)
 
-### 2. Create the environment file
+---
 
-Windows PowerShell:
+## 2. Create Environment File
+
+Windows
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-macOS or Linux:
+macOS / Linux
 
 ```bash
 cp .env.example .env
 ```
 
-Open `.env` and replace at least:
+Update at least:
 
 ```dotenv
-POSTGRES_PASSWORD=replace-with-a-long-random-password
-DJANGO_SECRET_KEY=replace-with-at-least-50-random-characters
-CONTACT_EMAIL=your-company-email@example.com
+POSTGRES_PASSWORD=your-password
+DJANGO_SECRET_KEY=your-secret-key
+CONTACT_EMAIL=your@email.com
 CONTACT_PHONE=+961...
 ```
 
-### 3. Build and start everything
+---
+
+## 3. Start the Application
 
 ```bash
 docker compose up --build -d
 ```
 
-This starts:
+Services:
 
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:8000`
-- PostgreSQL: private Docker network
-- Redis: private Docker network
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8000 |
+| PostgreSQL | Internal Docker Network |
+| Redis | Internal Docker Network |
 
-### 4. Create the first administrator
+---
+
+## 4. Create an Administrator
 
 ```bash
 docker compose exec backend python manage.py createsuperuser
 ```
 
-Then open:
+Useful URLs
 
-- Website: `http://localhost:3000`
-- Admin: `http://localhost:8000/admin/`
-- API health: `http://localhost:3000/api/health/`
-- API documentation: `http://localhost:8000/api/docs/`
+Website
 
-### 5. Stop the application
+```
+http://localhost:3000
+```
+
+Admin
+
+```
+http://localhost:8000/admin/
+```
+
+API Health
+
+```
+http://localhost:3000/api/health/
+```
+
+API Documentation
+
+```
+http://localhost:8000/api/docs/
+```
+
+---
+
+## 5. Stop
 
 ```bash
 docker compose down
 ```
 
-To also erase the local PostgreSQL and Redis volumes:
+Delete database volumes
 
 ```bash
 docker compose down -v
 ```
 
-## Local development without full Docker
+---
 
-PostgreSQL is still required. This mode runs Django and Next.js on your computer while connecting to a locally installed PostgreSQL server.
+# Local Development
 
-### 1. Install prerequisites
+Requirements
 
-- Node.js 22 or 24
-- npm 10 or newer
-- Python 3.11 through 3.14
-- PostgreSQL 17 or another currently supported PostgreSQL release
+- Node.js 22+
+- npm 10+
+- Python 3.11+
+- PostgreSQL
 
-### 2. Create the PostgreSQL role and database
-
-Open `psql` as a PostgreSQL administrator and run:
+Create the database
 
 ```sql
-CREATE USER daou WITH PASSWORD 'replace-with-a-strong-local-password';
+CREATE USER daou WITH PASSWORD 'password';
 CREATE DATABASE daou_motors OWNER daou;
 ```
 
-Copy `backend/.env.example` to `backend/.env`, then make its `POSTGRES_PASSWORD` match the password above.
+Copy
 
-### 3. Install and initialize
+```
+backend/.env.example
+```
+
+to
+
+```
+backend/.env
+```
+
+then update the PostgreSQL credentials.
+
+Install everything
 
 ```bash
 npm run setup
 ```
 
-The setup command installs JavaScript and Python packages, generates a unique local Django secret, applies PostgreSQL migrations, and runs initial checks. It will stop with a clear database connection error when PostgreSQL is not running or the credentials do not match.
-
-### 4. Start both applications
+Run the project
 
 ```bash
 npm run dev
 ```
 
-Create an administrator in a second terminal:
+Create an administrator
 
 ```bash
 npm run admin:create
 ```
 
-## Main commands
+---
 
-| Command | Purpose |
-| --- | --- |
-| `npm run setup` | Install and initialize local development |
-| `npm run dev` | Start Django and Next.js development servers |
-| `npm run check` | Run fast backend and frontend checks |
-| `npm test` | Run the complete validation suite and production build |
-| `npm run build` | Build the frontend |
-| `npm start` | Start locally with production servers after building |
-| `npm run migrate` | Apply Django database migrations |
-| `npm run admin:create` | Create an administrator |
-| `npm run schema` | Generate and validate the OpenAPI schema |
-| `npm run clean` | Delete installed packages, caches, and build output |
-| `npm run clean:all` | Also delete local environment files |
+# Available Commands
 
-## Production configuration
+| Command | Description |
+|---------|-------------|
+| npm run setup | Install and initialize the project |
+| npm run dev | Run frontend and backend |
+| npm run build | Build frontend |
+| npm run check | Run project checks |
+| npm test | Run all tests |
+| npm run migrate | Apply migrations |
+| npm run admin:create | Create admin account |
+| npm run schema | Generate OpenAPI schema |
+| npm run clean | Remove caches and builds |
+| npm run clean:all | Remove environments and caches |
 
-Before a public launch:
+---
 
-1. Use managed PostgreSQL and Redis services with backups and monitoring.
-2. Set `DJANGO_DEBUG=false` and use secret-manager values rather than committed files.
-3. Use HTTPS for the public site and API.
-4. Configure SMTP or a transactional email service.
-5. Set the real hostnames, CORS origins, CSRF origins, contact information, and private admin URL.
-6. Run migrations as a release step before replicated backend containers start.
-7. Run `npm test` and dependency audits in CI.
-8. Add application error monitoring, uptime monitoring, database backups, and a restore test.
+# Customer Workflow
 
-See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the production environment checklist.
+The inventory is publicly accessible.
 
+A visitor can browse vehicles without creating an account.
 
-## Vehicle-first customer flow
+When selecting a vehicle, the customer may choose one action:
 
-Inventory and individual vehicle pages are public. A customer selects a car before choosing exactly one action: **Test Drive**, **Rental**, **Buy**, or **Trade-In**. Authentication is requested only when an action is opened or submitted, and successful sign-in returns the customer to the selected vehicle.
+- Test Drive
+- Rent
+- Buy
+- Trade-In
 
-Regular customer accounts are created through the website. Administrator accounts are terminal-only and must be created with `npm run admin:create` or Django's `createsuperuser` command. The Django admin intentionally has no user-creation form.
+Authentication is only required when submitting one of these requests.
 
-See [`docs/FEATURE_AUDIT.md`](docs/FEATURE_AUDIT.md) for the audited behavior and validation results.
+After login or registration, the customer is automatically redirected back to the selected vehicle.
+
+Administrator accounts cannot be created through the website and must be created using:
+
+```bash
+npm run admin:create
+```
+
+or
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+# Production Checklist
+
+Before deployment:
+
+- Configure managed PostgreSQL
+- Configure Redis
+- Disable Django Debug
+- Configure HTTPS
+- Configure SMTP or transactional email
+- Set production CORS and CSRF origins
+- Store secrets as environment variables
+- Run database migrations
+- Enable monitoring and backups
+- Run the complete test suite
+
+For detailed deployment instructions, see:
+
+```
+docs/DEPLOYMENT.md
+```
+
+For the audited application behavior:
+
+```
+docs/FEATURE_AUDIT.md
+```
