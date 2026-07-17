@@ -10,8 +10,6 @@ Production-oriented vehicle dealership platform with a Next.js storefront and a 
 - **Cache and throttling:** Redis
 - **Deployment:** Docker containers behind HTTPS
 
-This is a good company setup because Django provides a mature admin area, permissions, validation, and database migrations, while Next.js provides a fast public website and server rendering. PostgreSQL is the only supported database in development, testing, Docker, and production.
-
 ## Project structure
 
 ```text
@@ -188,14 +186,6 @@ Before a public launch:
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the production environment checklist.
 
-## Data and security notes
-
-- The clean project contains no administrator account and no shared password.
-- No fake inventory is shown when the API is unavailable.
-- Customer JWTs are stored in HttpOnly cookies and protected by CSRF checks.
-- Registration, login, recovery, public inquiries, and authenticated vehicle actions are rate limited.
-- Operational data and transactions are staff-only.
-- Replace all placeholder contact information and vehicle content before launch.
 
 ## Vehicle-first customer flow
 
