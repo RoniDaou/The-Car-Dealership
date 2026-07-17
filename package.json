@@ -1,0 +1,41 @@
+{
+  "name": "daou-motors",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Production-oriented Django and Next.js dealership platform.",
+  "engines": {
+    "node": ">=22 <25",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "clean": "node scripts/clean.mjs",
+    "clean:all": "node scripts/clean.mjs --all",
+    "dev": "concurrently --kill-others-on-fail --names API,WEB \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "node scripts/run-backend.mjs",
+    "dev:frontend": "npm run dev --workspace=daou-motors-frontend",
+    "check": "node scripts/check.mjs",
+    "test": "npm run check && npm run check:deploy && node scripts/django.mjs test && npm run build",
+    "build": "npm run build --workspace=daou-motors-frontend",
+    "start": "concurrently --kill-others-on-fail --names API,WEB \"npm:start:backend\" \"npm:start:frontend\"",
+    "start:backend": "node scripts/run-production-backend.mjs",
+    "start:frontend": "npm run start --workspace=daou-motors-frontend",
+    "migrate": "node scripts/django.mjs migrate",
+    "collectstatic": "node scripts/django.mjs collectstatic --noinput",
+    "admin:create": "node scripts/django.mjs createsuperuser",
+    "schema": "node scripts/django.mjs spectacular --file openapi-schema.yml --validate",
+    "check:deploy": "node scripts/production-check.mjs",
+    "audit:js": "npm audit --audit-level=moderate",
+    "audit:python": "node scripts/python.mjs -m pip_audit -r backend/requirements.txt",
+    "audit": "npm run audit:js && npm run audit:python"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.4"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}

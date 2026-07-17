@@ -1,0 +1,13 @@
+<!-- Offline fallback artwork for environments where remote demo photography is unavailable. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07090c"/><stop offset="1" stop-color="#313842"/></linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5f6874"/><stop offset=".5" stop-color="#c8a96b"/><stop offset="1" stop-color="#3d444d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="820" cy="690" rx="590" ry="80" fill="#000" opacity=".45"/>
+  <path d="M260 610c48-126 139-207 280-244l274-70c117-29 224 4 320 98l121 118 137 36c40 11 67 46 67 88v38H190v-24c0-20 7-33 22-40l48-20Z" fill="url(#car)"/>
+  <path d="M547 397 815 329c84-21 162 2 234 69l90 87H470l77-88Z" fill="#111820" opacity=".86"/>
+  <circle cx="493" cy="650" r="92" fill="#111"/><circle cx="493" cy="650" r="50" fill="#b7bbc0"/><circle cx="1215" cy="650" r="92" fill="#111"/><circle cx="1215" cy="650" r="50" fill="#b7bbc0"/>
+  <text x="800" y="815" fill="#c8a96b" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="12">DAOU MOTORS</text>
+</svg>

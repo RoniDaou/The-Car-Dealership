@@ -1,0 +1,29 @@
+# Source-control and editor metadata
+.git
+.github
+.vscode
+
+# Local configuration and databases
+**/.env
+**/.env.local
+backend/.venv
+backend/staticfiles
+
+# Generated Python files
+**/__pycache__
+**/*.py[cod]
+.ruff_cache
+.pytest_cache
+
+# Generated Node/Next.js files
+node_modules
+frontend/node_modules
+.next
+frontend/.next
+frontend/out
+**/*.tsbuildinfo
+
+# Logs and operating-system metadata
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/staticfiles/
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# Editors and operating systems
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime files
+*.log
+*.pid
+
+.next/
+*.tsbuildinfo
