@@ -33,7 +33,7 @@
     "audit": "npm run audit:js && npm run audit:python"
   },
   "devDependencies": {
-    "concurrently": "9.2.4"
+    "concurrently": "10.0.4"
   },
   "overrides": {
     "postcss": "8.5.10"
